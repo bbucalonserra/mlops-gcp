@@ -6,4 +6,4 @@ repos:
         entry: bash -c '.venv/Scripts/pip freeze > requirements.txt; git add requirements.txt'
         language: system
         pass_filenames: false
-        stages: [commit]
+        stages: [pre-commit]

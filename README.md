@@ -19,6 +19,7 @@ source .venv/Scripts/activate
 ```
 
 Adiciona o env (.venv) no gitignore.
+Para sair: `deactivate`
 
 4. No vs code: Control Shit P -> Python: Select Interpreter
 
@@ -42,3 +43,9 @@ Ajustar pre-commit do .yaml.
 Agora ao commitar, tudo que foi instalado ele adiciona no requirements.txt.
 E como o .venv esta no gitignore, o requirements mantem as dependencias sem subir para repo.
 
+7. Adicionar arquivo `install.sh`
+
+O .sh é um shell script, arquivo de texto com sequencia de comandos terminal shell (normalmente Bash) que 
+executa de cima para baixo. É equivalente ao .bat ou .ps1 no Windows.
+
+Para rodar: `. install.sh`, ou seja `. <arquivo>.sh`.
