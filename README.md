@@ -1,2 +1,40 @@
 # mlops-gcp
 Deploy ML model with docker in Google Cloud Platform.
+
+
+
+1. Instalar virtual env:
+```shell
+pip install virtualenv
+```
+
+2. Env nativo (esta em Scripts )
+```shell
+python -m venv .venv
+```
+
+3. Ativas env
+```shell
+source .venv/Scripts/activate
+```
+
+4. No vs code: Control Shit P -> Python: Select Interpreter
+
+5. Criar o requirements:
+```shell
+pip freeze > requirements.txt
+```
+
+Pra usar, é só: pip install -r requirements.txt
+
+6. Adicionar pre commit pra instalar tudo de uma vez. Ele seta um hook pro git (uma ação) a partir 
+de uma ação no github (um commit por ex).
+```shell
+pip install pre-commit
+```
+
+https://pre-commit.com/
+
+Na documentação, cita para adicionar um arquivo `.pre-commit-config.yaml`
+
+
