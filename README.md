@@ -49,3 +49,51 @@ O .sh é um shell script, arquivo de texto com sequencia de comandos terminal sh
 executa de cima para baixo. É equivalente ao .bat ou .ps1 no Windows.
 
 Para rodar: `. install.sh`, ou seja `. <arquivo>.sh`.
+
+8. Docker
+Ao rodar docker run hello-world no terminal bash, ele vai procurar uma imagem no meu local. Se nao encontrar,
+ele procura no hub (precisa estar com docker aberto no windows).
+
+Comandos:
+`docker ps` - Encontrar containers na máquina, porém é orientado a processos. Logo se o processo acaba, não encontra.
+`docker ps -a` - Ai encontra o hello world (criado / trazido do hub)
+`docker run hello-world` - Roda tarefa e entra em estado de inatividade
+`docker rm <id da imagem>` - Deleta container (instancias, rodando ou paradas)
+`docker rmi <imagem>` - Deleta imagem (template a partir pelos quais containers sao criados)
+`docker pull <hello-world>` - Trazendo imagem (hello-world) do hub
+
+9. Docker ignore
+Adicionar `.dockerignore` e adicionar pycache
+
+9. Docker file
+Adicionar `.Dockerfile`, e começar configs para imagem.
+Sempre adicionar definição de sintaxe.
+Criar configurações.
+
+Rodar o que foi colocado no dockerfile:
+`docker build --tag docker-python .`
+
+NOTA: precisa ser num terminal a parte, encontrar o diretorio do repositorio e so depois rodar (nao é pra ser no .venv.)
+
+Ao dar docker images, agora aparece a imagem, porém sem container porque só foi feito uma imagem.
+
+Entao agora:
+`docker run docker-python`
+
+Ai abrir outro terminal e rodar docker ps, aparece a imagem running.
+
+Se fechar o terminal ele para de rodar. Entao pode-se rodar:
+`docker start <id-container>`
+
+Agora, para entrar no container:
+`docker exec -it <container-id> bash`
+
+Assim, entra-se no container, na "máquina". Vai aparecer "/app", se der um ls, vai aparecer os elementos. 
+Se dar um ``cd ..`, vai ter os diretórios de uma máquina linux.
+
+
+`docker inspect <id-container>` para ver as configurações do ambiente:
+* gateway
+* ip
+* variaveis de ambiente (como path)
+
