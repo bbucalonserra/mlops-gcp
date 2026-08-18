@@ -13,10 +13,12 @@ pip install virtualenv
 python -m venv .venv
 ```
 
-3. Ativas env
+3. Ativa env
 ```shell
 source .venv/Scripts/activate
 ```
+
+Adiciona o env (.venv) no gitignore.
 
 4. No vs code: Control Shit P -> Python: Select Interpreter
 
@@ -36,5 +38,7 @@ pip install pre-commit
 https://pre-commit.com/
 
 Na documentação, cita para adicionar um arquivo `.pre-commit-config.yaml`
-
+Ajustar pre-commit do .yaml.
+Agora ao commitar, tudo que foi instalado ele adiciona no requirements.txt.
+E como o .venv esta no gitignore, o requirements mantem as dependencias sem subir para repo.
 
