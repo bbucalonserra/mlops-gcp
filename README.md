@@ -13,7 +13,7 @@ Deploy ML model with docker in Google Cloud Platform.
 pip install virtualenv
 ```
 
-**2. Criar o env nativo** (no Windows, os executáveis ficam em `Scripts`):
+**2. Criar o env nativo** (no Windows, os executáveis ficam em `scripts`):
 
 ```shell
 python -m venv .venv
@@ -22,7 +22,7 @@ python -m venv .venv
 **3. Ativar o env:**
 
 ```shell
-source .venv/Scripts/activate
+source .venv/scripts/activate
 ```
 
 Adicionar o env (`.venv`) no `.gitignore`.
@@ -36,7 +36,7 @@ Para sair: `deactivate`.
 pip freeze > requirements.txt
 ```
 
-Para reinstalar as dependências em outra máquina, basta: `pip install -r requirements.txt`.
+Para reinstalar as dependências em outra máquina, basta: `pip install -r requirements.txt`. O comando a cima vai colocar tudo que está instalado **atualmente** no arquivo de texto, se algo for instalado depois, ele não vai automaticamente.
 
 ---
 
@@ -53,6 +53,8 @@ Documentação: https://pre-commit.com/
 A documentação indica criar o arquivo `.pre-commit-config.yaml`. É nele que os hooks são ajustados.
 
 Com o hook configurado, ao commitar, tudo que foi instalado no env é registrado no `requirements.txt`. E como o `.venv` está no `.gitignore`, o `requirements.txt` preserva as dependências sem que o env em si suba para o repositório.
+
+Depois, é necessário rodar `pre-commit install -c .pre-commit-config.yaml` para instalar dentro do `.git` o hook, que irá rodar o `pre-commit-config.yaml` junto ao commit.
 
 ---
 
@@ -141,7 +143,7 @@ Serve para ver as configurações do ambiente:
 Primeiro passo será executar o que aprendeu-se anteriormente, iniciando do zero:
 
 1. Criar o ambiente `python -m venv .venv`
-2. Ativar o ambiente `source .venv/Scripts/activate`
+2. Ativar o ambiente `source .venv/scripts/activate`
 3. Instalar as bibliotecas utilizadas, aqui iremos utilizar para ingestão `pip install fastapi uvicorn google-cloud-bigquery`:
 
     3.1 fastAPI para disponibilizar o programa de transferência entre cloud storage e Big Query
