@@ -5,3 +5,4 @@ run-local.sh
 build.sh
 deploy.sh
 setup-gcp.sh
+.env

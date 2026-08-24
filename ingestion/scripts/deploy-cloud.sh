@@ -1,10 +1,15 @@
 #!/bin/bash
 
+# $0 é o caminho deste próprio script; dirname "$0" pega só a pasta dele (ingestion/scripts).
+# "../../.env" sobe duas pastas (scripts -> ingestion -> raiz do repo) até achar o .env.
+# source lê esse arquivo e cria as variáveis dele (ex: PROJECT_ID) aqui dentro do script.
+source "$(dirname "$0")/../../.env"
+
 # Endereço completo da imagem na nuvem, guardado numa variável pra não repetir.
-IMAGE="us-central1-docker.pkg.dev/pivotal-leaf-506415-q5/python-apps/ingestion-service"
+IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/$SERVICE"
 
 # Dá à imagem local a etiqueta com o endereço de destino na nuvem.
-docker tag ingestion-service $IMAGE
+docker tag $SERVICE $IMAGE
 
 # Envia a imagem do seu PC pro Artifact Registry.
 docker push $IMAGE
@@ -17,9 +22,9 @@ docker push $IMAGE
 # --memory: quantidade de RAM (512Mi é o padrão do Cloud Run).
 # --min-instances: mínimo de containers sempre ativos (0 = pode desligar sem tráfego, mais barato).
 # --max-instances: teto de containers que podem subir sob carga.
-gcloud run deploy ingestion-service \
+gcloud run deploy $SERVICE \
   --image=$IMAGE \
-  --region=us-central1 \
+  --region=$REGION \
   --allow-unauthenticated \
   --cpu=1 \
   --memory=512Mi \

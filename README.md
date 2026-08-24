@@ -66,11 +66,12 @@ O `.sh` é um shell script: um arquivo de texto com uma sequência de comandos d
 
 Para rodar: `. install.sh`, ou seja, `. <arquivo>.sh`.
 
----
+**8. Criar `.env`**
+O arquivo `.env` ficará armazenado na pasta raiz de `ingestion`. Ele é responsável por ter variáveis que não irão subir no repositório final, para que nao seja compartilhado variáveis, nomes de projetos, IDs e afins.
 
 ### Docker
 
-**8. Primeiros comandos.**
+**9. Primeiros comandos.**
 
 Ao rodar `docker run hello-world` no terminal bash, o Docker procura a imagem localmente. Se não encontrar, busca no Docker Hub (é preciso estar com o Docker aberto no Windows).
 
@@ -83,11 +84,11 @@ Comandos:
 * `docker rmi <imagem>` - deleta a imagem (o template a partir do qual os containers são criados).
 * `docker pull <hello-world>` - traz a imagem (hello-world) do hub.
 
-**9. Docker ignore.**
+**10. Docker ignore.**
 
 Adicionar o `.dockerignore` e incluir o `__pycache__`.
 
-**10. Dockerfile.**
+**11. Dockerfile.**
 
 Adicionar o `Dockerfile` e começar as configurações da imagem.
 Sempre declarar a definição de sintaxe no topo do arquivo, e então escrever as configurações.
@@ -116,7 +117,7 @@ Se o terminal for fechado, o container para. Nesse caso, dá para subir de novo 
 docker start <id-container>
 ```
 
-**11. Entrar no container:**
+**12. Entrar no container:**
 
 ```shell
 docker exec -it <container-id> bash
@@ -124,7 +125,7 @@ docker exec -it <container-id> bash
 
 Assim entra-se no container, na "máquina". Vai aparecer `/app`; ao dar um `ls`, aparecem os elementos do projeto. Ao dar um `cd ..`, aparecem os diretórios de uma máquina Linux.
 
-**12. Inspecionar o container:**
+**13. Inspecionar o container:**
 
 ```shell
 docker inspect <id-container>
