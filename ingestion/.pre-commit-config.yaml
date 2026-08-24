@@ -3,7 +3,7 @@ repos:
     hooks:
       - id: requirements
         name: requirements
-        entry: bash -c '.venv/Scripts/pip freeze > requirements.txt; git add requirements.txt'
+        entry: bash -c 'ingestion/.venv/Scripts/pip freeze > ingestion/requirements.txt; git add ingestion/requirements.txt'
         language: system
         pass_filenames: false
         stages: [pre-commit]
