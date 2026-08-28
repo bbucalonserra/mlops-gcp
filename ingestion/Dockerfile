@@ -22,5 +22,5 @@ COPY . .
 
 # Command that runs after the container runs.
 # It's recommended to split words, therefore it's the same as run:
-# uvicorn main:app --host 0.0.0.0 --port 8080
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
+# uvicorn src.main:app --host 0.0.0.0 --port 8080
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8080"]

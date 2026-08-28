@@ -19,8 +19,10 @@ docker push $IMAGE
 # --region: região onde o serviço roda.
 # --allow-unauthenticated: permite acesso à URL sem autenticação (ok pra teste).
 # --cpu: número de vCPUs (1 é o padrão do Cloud Run).
-# --memory: quantidade de RAM (512Mi é o padrão do Cloud Run).
-# --min-instances: mínimo de containers sempre ativos (0 = pode desligar sem tráfego, mais barato).
+# --memory: quantidade de RAM (512Mi é o padrão do Cloud Run, 500MB).
+# -- Instancias: são processos ativos simultaneamente. O CPU + memory alocados são POR INSTANCIA,
+# portanto ao ter 1 cpu e 512mi com 10 instâncias, temos 10 desses conjuntos no máximo.
+# --min-instances: mínimo de containers sempre ativos (0 = pode desligar sem tráfego, mais barato). 
 # --max-instances: teto de containers que podem subir sob carga.
 gcloud run deploy $SERVICE \
   --image=$IMAGE \
