@@ -1,4 +1,4 @@
-source "$(dirname "$0")/../../.env"
+source "$(dirname "$0")/../.env"
 
 # Roda o container localmente pra testar antes de subir pra nuvem.
 # MSYS_NO_PATHCONV=1: impede o Git Bash de traduzir os caminhos Linux pra Windows.

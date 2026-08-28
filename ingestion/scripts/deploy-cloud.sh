@@ -1,9 +1,9 @@
 #!/bin/bash
 
 # $0 é o caminho deste próprio script; dirname "$0" pega só a pasta dele (ingestion/scripts).
-# "../../.env" sobe duas pastas (scripts -> ingestion -> raiz do repo) até achar o .env.
+# "../.env" sobe uma pasta (scripts -> ingestion) até achar o .env.
 # source lê esse arquivo e cria as variáveis dele (ex: PROJECT_ID) aqui dentro do script.
-source "$(dirname "$0")/../../.env"
+source "$(dirname "$0")/../.env"
 
 # Endereço completo da imagem na nuvem, guardado numa variável pra não repetir.
 IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/$SERVICE"

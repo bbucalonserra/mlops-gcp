@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source "$(dirname "$0")/../../.env"
+source "$(dirname "$0")/../.env"
 
 # Cria o repositório no Artifact Registry (o "armazém" das imagens na nuvem).
 # python-apps é o nome do repositório.
