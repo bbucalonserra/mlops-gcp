@@ -6,7 +6,6 @@ from google.cloud import bigquery
 
 import main
 
-
 @pytest.fixture
 def mock_client(monkeypatch):
     """Replace the module-level bigquery client in main.py with a MagicMock."""
