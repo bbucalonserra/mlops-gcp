@@ -13,10 +13,8 @@ def mock_client(monkeypatch):
     monkeypatch.setattr(main, "client", mock)
     return mock
 
-
 def test_health_check_returns_ok():
     assert main.health_check() == {"status": "ok"}
-
 
 def test_ingest_csv_returns_num_rows_on_success(mock_client):
     mock_client.get_table.return_value = MagicMock(num_rows=344)
@@ -24,7 +22,6 @@ def test_ingest_csv_returns_num_rows_on_success(mock_client):
     result = main.ingest_csv()
 
     assert result == {"rows_loaded": 344}
-
 
 def test_ingest_csv_calls_load_table_from_uri_with_expected_args(mock_client):
     mock_client.get_table.return_value = MagicMock(num_rows=0)
@@ -40,7 +37,6 @@ def test_ingest_csv_calls_load_table_from_uri_with_expected_args(mock_client):
     assert job_config.source_format == bigquery.SourceFormat.CSV
     assert job_config.skip_leading_rows == 1
     assert job_config.write_disposition == bigquery.WriteDisposition.WRITE_TRUNCATE
-
 
 def test_ingest_csv_waits_for_load_job_to_finish(mock_client):
     mock_client.get_table.return_value = MagicMock(num_rows=0)
