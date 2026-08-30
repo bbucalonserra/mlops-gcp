@@ -1,0 +1,62 @@
+# Primeiramente, adicionar variáveis que chamam-se "substitutions".
+# Por padrão, começam com underscore "_".
+# Aplicar os mesmos de .env.
+# O formato exato é fornecido pela GCP.
+# https://docs.cloud.google.com/build/docs/cloud-builders.
+
+substitutions:
+  _REGION: 'us-central1'
+  _REPOSITORY: 'python-apps'
+  _SERVICE: 'ingestion-service'
+
+# Seguir os steps que já foram criados no scripts.
+steps:
+  # STEP 1 - Builda imagem do docker a partir do ingestion/Dockerfile.
+  # do Artifact Registry.
+  # Disponibilizado pelo GCP. Este é o endereço que o docker possui já dentro da cloud.  - name: 'gcr.io/cloud-builders/docker'
+  - name: 'gcr.io/cloud-builders/docker'
+    # Qual subposta / diretório este step deve rodar.
+    dir: 'ingestion'
+    # Palavras-chave que vão ser passadas para o docker.
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$COMMIT_SHA'
+      - '.'
+    
+  # STEP 2 - Da um push dessa imagem pro Artifact Registry em cloud.
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$COMMIT_SHA'
+
+  # STEP 3 - Roda o pytest usando a imagem que subiu agora (step 2). Se algum teste
+  # falhar, o build para aqui.
+  - name: '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$COMMIT_SHA'
+    dir: 'ingestion'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - 'python -m pytest tests/'
+
+  # STEP 4 - Faz glcloud run deploy, subindo essa imagem testada como nova versão
+  # do serviço no Cloud run.
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - '${_SERVICE}'
+      - '--image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$COMMIT_SHA'
+      - '--region=${_REGION}'
+      - '--allow-unauthenticated'
+      - '--cpu=1'
+      - '--memory=512Mi'
+      - '--min-instances=0'
+      - '--max-instances=10'
+
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$COMMIT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
