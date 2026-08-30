@@ -46,14 +46,12 @@ def test_ingest_csv_waits_for_load_job_to_finish(mock_client):
 
     load_job.result.assert_called_once()
 
-
 def test_ingest_csv_fetches_destination_table_after_load(mock_client):
     mock_client.get_table.return_value = MagicMock(num_rows=0)
 
     main.ingest_csv()
 
     mock_client.get_table.assert_called_once_with(main.TABLE_ID)
-
 
 def test_ingest_csv_raises_http_500_when_load_job_fails(mock_client):
     load_job = mock_client.load_table_from_uri.return_value
@@ -65,7 +63,6 @@ def test_ingest_csv_raises_http_500_when_load_job_fails(mock_client):
     assert exc_info.value.status_code == 500
     assert exc_info.value.detail == "load job failed"
     mock_client.get_table.assert_not_called()
-
 
 def test_ingest_csv_raises_http_500_when_load_table_from_uri_fails(mock_client):
     mock_client.load_table_from_uri.side_effect = Exception("could not start job")
